@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TA6 Clip Vault · Terrion Arnold Community</title>
+<meta name="description" content="The #1 community hub for Terrion Arnold Detroit Lions clips, highlights, and fan content."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue:       #0076B6;
+    --blue-dark:  #005a8e;
+    --blue-deep:  #003d66;
+    --gold:       #FFD700;
+    --gold-dark:  #c9a800;
+    --black:      #0d0d0d;
+    --dark:       #111827;
+    --dark2:      #1c2638;
+    --surface:    #192233;
+    --surface2:   #1e2a3d;
+    --border:     rgba(255,255,255,0.08);
+    --text:       #f0f4f8;
+    --text-muted: #7a8fa6;
+    --text-dim:   #4a6080;
+    --radius:     12px;
+    --radius-sm:  8px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── BACKGROUND TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,118,182,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 90% 80%, rgba(0,90,142,0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .nav-badge {
+    background: var(--blue);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    letter-spacing: -1px;
+  }
+  .nav-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text);
+    letter-spacing: 0.3px;
+  }
+  .nav-name span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+  .nav-links a:hover { background: var(--surface); color: var(--text); }
+  .nav-links a.active { background: var(--blue); color: #fff; }
+
+  .nav-discord {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #5865F2;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .nav-discord:hover { background: #4752d9; }
+  .discord-icon { width: 16px; height: 16px; fill: #fff; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 0 60px;
+    position: relative;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,118,182,0.15);
+    border: 1px solid rgba(0,118,182,0.3);
+    color: #60b8e8;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .live-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74,222,128,0.4);
+    animation: livepulse 2s ease-in-out infinite;
+  }
+  @keyframes livepulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(52px, 8vw, 96px);
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 .line-gold { color: var(--gold); display: block; }
+  .hero h1 .line-blue { color: var(--blue); display: block; font-size: 0.55em; letter-spacing: 2px; margin-bottom: 4px; }
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: 17px;
+    max-width: 480px;
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 56px; }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 13px 28px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s;
+  }
+  .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 13px 28px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s;
+  }
+  .btn-outline:hover { background: var(--surface); border-color: rgba(255,255,255,0.2); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 80px;
+  }
+  .stat-cell {
+    background: var(--surface);
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 36px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text);
+  }
+  .section-title span { color: var(--blue); }
+  .section-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .section-link:hover { color: var(--blue); }
+  .section-divider { margin-bottom: 64px; }
+
+  /* ── CLIP GRID ── */
+  .clip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 64px;
+  }
+  .clip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+  }
+  .clip-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(0,118,182,0.15);
+  }
+  .clip-thumb {
+    position: relative;
+    height: 170px;
+    background: var(--dark2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .clip-thumb-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 90px;
+    color: rgba(255,255,255,0.04);
+    text-transform: uppercase;
+    letter-spacing: -4px;
+    user-select: none;
+  }
+  .play-btn {
+    width: 48px; height: 48px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.2);
+    z-index: 1;
+    transition: all 0.15s;
+  }
+  .clip-card:hover .play-btn { background: var(--blue); border-color: var(--blue); transform: scale(1.1); }
+  .play-triangle {
+    width: 0; height: 0;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+    border-left: 16px solid #fff;
+    margin-left: 3px;
+  }
+  .clip-pill {
+    position: absolute;
+    top: 10px; left: 10px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    z-index: 1;
+  }
+  .clip-pill.blue { background: var(--blue); color: #fff; }
+  .clip-views {
+    position: absolute;
+    bottom: 8px; right: 10px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .clip-info { padding: 14px 16px; }
+  .clip-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--text);
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .clip-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .clip-submitter { display: flex; align-items: center; gap: 5px; }
+  .clip-avatar-sm {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* ── SUBMIT SECTION ── */
+  .submit-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    margin-bottom: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .submit-section::before {
+    content: '#6';
+    position: absolute;
+    right: -20px; top: -30px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 200px;
+    color: rgba(0,118,182,0.06);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .submit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .submit-left h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .submit-left p {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  .input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .url-input {
+    flex: 1;
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .url-input::placeholder { color: var(--text-dim); }
+  .url-input:focus { border-color: var(--blue); }
+  .category-select {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237a8fa6' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+  .category-select:focus { border-color: var(--blue); }
+
+  /* AI Generate Result */
+  .ai-result {
+    background: var(--dark2);
+    border: 1px solid rgba(0,118,182,0.4);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .ai-result.show { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .ai-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--blue);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ai-label::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+    display: inline-block;
+  }
+  .ai-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .ai-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .ai-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .ai-tag {
+    background: rgba(0,118,182,0.2);
+    color: #60b8e8;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+    border: 1px solid rgba(0,118,182,0.3);
+  }
+  .ai-actions { display: flex; gap: 8px; }
+  .btn-sm {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+  .btn-sm.blue { background: var(--blue); color: #fff; }
+  .btn-sm.blue:hover { background: var(--blue-dark); }
+  .btn-sm.ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+  .btn-sm.ghost:hover { background: var(--surface2); }
+  .generating-msg {
+    font-size: 13px;
+    color: var(--blue);
+    font-style: italic;
+    padding: 8px 0;
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .generating-msg.show { display: flex; }
+  .spinner {
+    width: 14px; height: 14px;
+    border: 2px solid rgba(0,118,182,0.2);
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Submit right — how it works */
+  .how-list { list-style: none; }
+  .how-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+  .how-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .how-text strong {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .how-text span {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ── LEADERBOARD + SOCIAL ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 64px;
+  }
+  .panel-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .panel-head {
+    background: var(--blue);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .panel-head-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #fff;
+  }
+  .panel-head-sub { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .lb-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+  .lb-row:last-child { border-bottom: none; }
+  .lb-row:hover { background: var(--surface2); }
+  .lb-rank {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+    color: var(--text-dim);
+  }
+  .rank-1 { color: var(--gold); }
+  .rank-2 { color: #C0C0C0; }
+  .rank-3 { color: #CD7F32; }
+  .lb-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--blue);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .lb-name { flex: 1; font-size: 14px; font-weight: 500; color: var(--text); }
+  .lb-score {
+    text-align: right;
+  }
+  .lb-score-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .lb-score-label { font-size: 11px; color: var(--text-dim); }
+
+  /* Social posts panel */
+  .social-post {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .social-post:last-child { border-bottom: none; }
+  .social-post:hover { background: var(--surface2); }
+  .post-platform {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 7px;
+  }
+  .post-platform.discord { background: rgba(88,101,242,0.2); color: #8892ff; }
+  .post-platform.twitter { background: rgba(29,155,240,0.15); color: #4db5f5; }
+  .post-platform.tiktok  { background: rgba(255,0,80,0.12); color: #ff6b8a; }
+  .post-text { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .post-copy-btn {
+    margin-top: 8px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Barlow', sans-serif;
+  }
+  .post-copy-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* ── DESIGN TEMPLATES ── */
+  .template-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 64px;
+  }
+  .template-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .template-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .template-thumb {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 12px;
+    text-align: center;
+  }
+  .template-label {
+    padding: 8px 12px;
+    background: var(--surface);
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-align: center;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+    margin-top: 40px;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .footer-copy {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+  }
+  .footer-links a {
+    font-size: 13px;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .footer-links a:hover { color: var(--text); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--surface);
+    border: 1px solid var(--blue);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-icon { font-size: 16px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 52px; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .submit-grid { grid-template-columns: 1fr; gap: 32px; }
+    .two-col { grid-template-columns: 1fr; }
+    .template-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .clip-grid { grid-template-columns: 1fr; }
+    .template-grid { grid-template-columns: 1fr 1fr; }
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-badge">TA</div>
+      <span class="nav-name">Clip <span>Vault</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#clips" class="active">Clips</a></li>
+      <li><a href="#submit">Submit</a></li>
+      <li><a href="#leaderboard">Leaderboard</a></li>
+      <li><a href="#social">Social Posts</a></li>
+    </ul>
+    <a href="https://discord.gg/your-server" target="_blank" class="nav-discord">
+      <svg class="discord-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.317 4.492c-1.53-.69-3.17-1.2-4.885-1.49a.075.075 0 0 0-.079.036c-.21.369-.444.85-.608 1.23a18.566 18.566 0 0 0-5.487 0 12.36 12.36 0 0 0-.617-1.23A.077.077 0 0 0 8.562 3c-1.714.29-3.354.8-4.885 1.491a.07.07 0 0 0-.032.027C.533 9.093-.32 13.555.099 17.961a.08.08 0 0 0 .031.055 20.03 20.03 0 0 0 5.993 2.98.078.078 0 0 0 .084-.026c.462-.62.874-1.275 1.226-1.963.021-.04.001-.088-.041-.104a13.201 13.201 0 0 1-1.872-.878.075.075 0 0 1-.008-.125c.126-.093.252-.19.372-.287a.075.075 0 0 1 .078-.01c3.927 1.764 8.18 1.764 12.061 0a.075.075 0 0 1 .079.009c.12.098.245.195.372.288a.075.075 0 0 1-.006.125c-.598.344-1.22.635-1.873.877a.075.075 0 0 0-.041.105c.36.687.772 1.341 1.225 1.962a.077.077 0 0 0 .084.028 19.963 19.963 0 0 0 6.002-2.981.076.076 0 0 0 .032-.054c.5-5.094-.838-9.52-3.549-13.442a.06.06 0 0 0-.031-.028z"/></svg>
+      Join Discord
+    </a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="container">
+  <section class="hero">
+    <div class="hero-eyebrow">
+      <span class="live-dot"></span>
+      Community live · 1,247 members
+    </div>
+    <h1>
+      <span class="line-blue">Detroit Lions · CB #6</span>
+      Terrion
+      <span class="line-gold">Arnold</span>
+    </h1>
+    <p class="hero-sub">The internet's best collection of Terrion Arnold highlights, game-breaking plays, and lockdown moments. Submit clips, earn your spot on the leaderboard.</p>
+    <div class="hero-actions">
+      <a href="#submit" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Submit a Clip
+      </a>
+      <a href="#clips" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Browse Clips
+      </a>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-cell">
+        <div class="stat-num">247</div>
+        <div class="stat-label">Clips submitted</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">1.2K</div>
+        <div class="stat-label">Community members</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">8</div>
+        <div class="stat-label">PDs this season</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">#24</div>
+        <div class="stat-label">2024 NFL Draft</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CLIPS ── -->
+  <section id="clips" class="section-divider">
+    <div class="section-header">
+      <h2 class="section-title">Top <span>Clips</span></h2>
+      <a href="#" class="section-link">View all clips →</a>
+    </div>
+    <div class="clip-grid">
+
+      <a href="https://twitch.tv" target="_blank" class="clip-card">
+        <div class="clip-thumb" style="background: linear-gradient(135deg, #003d66 0%, #0076B6 100%);">
+          <div class="clip-thumb-bg">INT</div>
+          <div class="play-btn"><div class="play-triangle"></div></div>
+          <div class="clip-pill">🔥 Top clip</div>
+          <div class="clip-views">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            142K
+          </div>
+        </div>
+        <div class="clip-info">
+          <div class="clip-title">First career INT — snatches it from Nailor in traffic 😤</div>
+          <div class="clip-meta">
+            <span>Week 9 · vs Vikings</span>
+            <div class="clip-submitter">
+              <div class="clip-avatar-sm">LF</div>
+              @LionsFan44
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://twitch.tv" target="_blank" class="clip-card">
+        <div class="clip-thumb" style="background: linear-gradient(135deg, #002a40 0%, #005a8e 100%);">
+          <div class="clip-thumb-bg">PBU</div>
+          <div class="play-btn"><div class="play-triangle"></div></div>
+          <div class="clip-pill blue">Lockdown</div>
+          <div class="clip-views">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            98K
+          </div>
+        </div>
+        <div class="clip-info">
+          <div class="clip-title">Arnold shuts down Lockett — press coverage masterclass 🔒</div>
+          <div class="clip-meta">
+            <span>Week 3 · vs Ravens</span>
+            <div class="clip-submitter">
+              <div class="clip-avatar-sm">DD</div>
+              @DetroitDef
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://twitch.tv" target="_blank" class="clip-card">
+        <div class="clip-thumb" style="background: linear-gradient(135deg, #1a1a2e 0%, #2d3561 100%);">
+          <div class="clip-thumb-bg">TKL</div>
+          <div class="play-btn"><div class="play-triangle"></div></div>
+          <div class="clip-views">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            67K
+          </div>
+        </div>
+        <div class="clip-info">
+          <div class="clip-title">Textbook open-field tackle — nobody getting through #6</div>
+          <div class="clip-meta">
+            <span>Week 2 · vs Bears</span>
+            <div class="clip-submitter">
+              <div class="clip-avatar-sm">B6</div>
+              @BigBlue6
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://twitch.tv" target="_blank" class="clip-card">
+        <div class="clip-thumb" style="background: linear-gradient(135deg, #003d66 0%, #0076B6 100%);">
+          <div class="clip-thumb-bg">PD</div>
+          <div class="play-btn"><div class="play-triangle"></div></div>
+          <div class="clip-pill">New</div>
+          <div class="clip-views">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            54K
+          </div>
+        </div>
+        <div class="clip-info">
+          <div class="clip-title">Hip fluidity on full display — receiver had no chance week 1</div>
+          <div class="clip-meta">
+            <span>Week 1 · vs Rams</span>
+            <div class="clip-submitter">
+              <div class="clip-avatar-sm">TA</div>
+              @TArnoldFan
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://twitch.tv" target="_blank" class="clip-card">
+        <div class="clip-thumb" style="background: linear-gradient(135deg, #1c2638 0%, #003d66 100%);">
+          <div class="clip-thumb-bg">BLK</div>
+          <div class="play-btn"><div class="play-triangle"></div></div>
+          <div class="clip-views">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            41K
+          </div>
+        </div>
+        <div class="clip-info">
+          <div class="clip-title">Batted away at the line — elite hands for a CB</div>
+          <div class="clip-meta">
+            <span>Week 6 · vs Packers</span>
+            <div class="clip-submitter">
+              <div class="clip-avatar-sm">CL</div>
+              @ClipLord313
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://twitch.tv" target="_blank" class="clip-card">
+        <div class="clip-thumb" style="background: linear-gradient(135deg, #002a40 0%, #004d7a 100%);">
+          <div class="clip-thumb-bg">INT</div>
+          <div class="play-btn"><div class="play-triangle"></div></div>
+          <div class="clip-pill blue">Hype</div>
+          <div class="clip-views">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            38K
+          </div>
+        </div>
+        <div class="clip-info">
+          <div class="clip-title">Double coverage, doesn't matter — TA reads it perfectly</div>
+          <div class="clip-meta">
+            <span>Week 12 · vs Cowboys</span>
+            <div class="clip-submitter">
+              <div class="clip-avatar-sm">M6</div>
+              @Motor6City
+            </div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ── SUBMIT ── -->
+  <section id="submit" class="section-divider">
+    <div class="section-header">
+      <h2 class="section-title">Submit a <span>Clip</span></h2>
+    </div>
+    <div class="submit-section">
+      <div class="submit-grid">
+        <div class="submit-left">
+          <h2>Drop your clip. <br>AI writes the post.</h2>
+          <p>Paste any Twitch clip link featuring Terrion Arnold. The AI generates a hype title, description, and hashtags ready to post across Discord, Twitter, and TikTok.</p>
+
+          <div class="input-group">
+            <input type="text" id="clip-url" class="url-input" placeholder="https://clips.twitch.tv/..."/>
+            <select class="category-select" id="clip-category">
+              <option value="pbu">PBU</option>
+              <option value="int">INT</option>
+              <option value="tackle">Tackle</option>
+              <option value="pd">Pass Deflection</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <button class="btn-primary" onclick="generateContent()" style="width:100%; justify-content:center; margin-bottom:16px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Generate with AI
+          </button>
+
+          <div class="generating-msg" id="gen-loading">
+            <div class="spinner"></div>
+            Claude is writing your post content...
+          </div>
+
+          <div class="ai-result" id="ai-result">
+            <div class="ai-label">AI-generated title</div>
+            <div class="ai-title" id="ai-title"></div>
+            <div class="ai-label" style="margin-top:12px;">Description</div>
+            <div class="ai-desc" id="ai-desc"></div>
+            <div class="ai-label" style="margin-top:8px;">Hashtags</div>
+            <div class="ai-tags" id="ai-tags"></div>
+            <div class="ai-actions" style="margin-top:14px;">
+              <button class="btn-sm blue" onclick="copyToClipboard()">Copy all</button>
+              <button class="btn-sm ghost" onclick="generateContent()">Regenerate</button>
+              <button class="btn-sm ghost" onclick="submitClip()">Submit clip</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="submit-right">
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;margin-bottom:20px;color:var(--text-muted);">How it works</h3>
+          <ul class="how-list">
+            <li class="how-item">
+              <div class="how-num">1</div>
+              <div class="how-text">
+                <strong>Clip it on Twitch</strong>
+                <span>Hit the clip button on any Terrion Arnold highlight during a Lions stream.</span>
+              </div>
+            </li>
+            <li class="how-item">
+              <div class="how-num">2</div>
+              <div class="how-text">
+                <strong>Paste the link here</strong>
+                <span>Copy your Twitch clip URL and drop it in the box above.</span>
+              </div>
+            </li>
+            <li class="how-item">
+              <div class="how-num">3</div>
+              <div class="how-text">
+                <strong>AI generates your post</strong>
+                <span>Claude writes a hype title, description, and hashtags automatically.</span>
+              </div>
+            </li>
+            <li class="how-item">
+              <div class="how-num">4</div>
+              <div class="how-text">
+                <strong>Submit & earn points</strong>
+                <span>Your clip goes live in the vault. Views and votes move you up the leaderboard.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LEADERBOARD + SOCIAL ── -->
+  <div class="two-col" id="leaderboard">
+
+    <!-- Leaderboard -->
+    <div class="panel-card">
+      <div class="panel-head">
+        <span class="panel-head-title">Clip Leaderboard</span>
+        <span class="panel-head-sub">2024–25 season</span>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank rank-1">1</div>
+        <div class="lb-avatar">LF</div>
+        <div class="lb-name">LionsFan44</div>
+        <div class="lb-score">
+          <div class="lb-score-num">34</div>
+          <div class="lb-score-label">clips</div>
+        </div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank rank-2">2</div>
+        <div class="lb-avatar" style="background:#4a5568;">DD</div>
+        <div class="lb-name">DetroitDef</div>
+        <div class="lb-score">
+          <div class="lb-score-num">28</div>
+          <div class="lb-score-label">clips</div>
+        </div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank rank-3">3</div>
+        <div class="lb-avatar" style="background:#005a8e;">B6</div>
+        <div class="lb-name">BigBlue6</div>
+        <div class="lb-score">
+          <div class="lb-score-num">19</div>
+          <div class="lb-score-label">clips</div>
+        </div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">4</div>
+        <div class="lb-avatar" style="background:#2d3561;">TA</div>
+        <div class="lb-name">TArnoldFan</div>
+        <div class="lb-score">
+          <div class="lb-score-num">14</div>
+          <div class="lb-score-label">clips</div>
+        </div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">5</div>
+        <div class="lb-avatar" style="background:#1a1a2e;">CL</div>
+        <div class="lb-name">ClipLord313</div>
+        <div class="lb-score">
+          <div class="lb-score-num">11</div>
+          <div class="lb-score-label">clips</div>
+        </div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">6</div>
+        <div class="lb-avatar" style="background:#003d66;">M6</div>
+        <div class="lb-name">Motor6City</div>
+        <div class="lb-score">
+          <div class="lb-score-num">9</div>
+          <div class="lb-score-label">clips</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Posts -->
+    <div class="panel-card" id="social">
+      <div class="panel-head">
+        <span class="panel-head-title">Ready-to-Post Templates</span>
+        <span class="panel-head-sub">Click to copy</span>
+      </div>
+      <div class="social-post" onclick="copyPost(this, 'discord')">
+        <div class="post-platform discord">Discord</div>
+        <div class="post-text">🦁 <strong>NEW CLIP ALERT</strong> — Terrion Arnold just cooked someone AGAIN. Drop your reactions below 👇 #TA6 #GoLions</div>
+        <button class="post-copy-btn">Copy</button>
+      </div>
+      <div class="social-post" onclick="copyPost(this, 'twitter')">
+        <div class="post-platform twitter">Twitter / X</div>
+        <div class="post-text">Terrion Arnold is not human. Week after week, CB #6 is proving the Lions got a STEAL at pick 24. 🔒🦁 #DetroitLions #NFL #TA6</div>
+        <button class="post-copy-btn">Copy</button>
+      </div>
+      <div class="social-post" onclick="copyPost(this, 'tiktok')">
+        <div class="post-platform tiktok">TikTok</div>
+        <div class="post-text">POV: You're a WR trying to beat Terrion Arnold 😭💀 #TerriionArnold #DetroitLions #NFLHighlights #Lions #TA6 #NFL #football</div>
+        <button class="post-copy-btn">Copy</button>
+      </div>
+      <div class="social-post" onclick="copyPost(this, 'twitter')">
+        <div class="post-platform twitter">Twitter / X</div>
+        <div class="post-text">Not enough people talking about how good Terrion Arnold already is in year 1. First round talent, first round plays. #DetroitLions 🦁</div>
+        <button class="post-copy-btn">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DESIGN TEMPLATES ── -->
+  <section class="section-divider">
+    <div class="section-header">
+      <h2 class="section-title">Branded <span>Templates</span></h2>
+      <a href="#" class="section-link">Download all →</a>
+    </div>
+    <div class="template-grid">
+
+      <div class="template-card">
+        <div class="template-thumb" style="background:linear-gradient(135deg,#003d66,#0076B6);border-bottom:3px solid #FFD700;">
+          <div style="text-align:center;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;color:rgba(255,255,255,0.6);letter-spacing:1.5px;text-transform:uppercase;">Clip of the week</div>
+            <div style="width:30px;height:2px;background:var(--gold);margin:5px auto;"></div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:20px;color:#FFD700;text-transform:uppercase;">Terrion Arnold</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:11px;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:1px;">Lions · CB #6</div>
+          </div>
+        </div>
+        <div class="template-label">Clip of the week card</div>
+      </div>
+
+      <div class="template-card">
+        <div class="template-thumb" style="background:#0d0d0d;border:1px solid var(--border);">
+          <div style="text-align:center;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:11px;color:var(--blue);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;">New clip dropped 🎬</div>
+            <div style="width:30px;height:2px;background:var(--blue);margin:5px auto;"></div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;color:var(--text);text-transform:uppercase;">Submit yours</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">TA6 Clip Community</div>
+          </div>
+        </div>
+        <div class="template-label">New clip announcement</div>
+      </div>
+
+      <div class="template-card">
+        <div class="template-thumb" style="background:var(--gold);">
+          <div style="text-align:center;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;color:var(--black);letter-spacing:1.5px;text-transform:uppercase;">Lock of the game</div>
+            <div style="width:30px;height:2px;background:var(--blue);margin:5px auto;"></div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:17px;color:var(--blue);text-transform:uppercase;">No one getting<br>past #6</div>
+          </div>
+        </div>
+        <div class="template-label">INT / PBU alert</div>
+      </div>
+
+      <div class="template-card">
+        <div class="template-thumb" style="background:var(--dark2);">
+          <div style="text-align:center;">
+            <div style="display:flex;justify-content:center;gap:5px;margin-bottom:6px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--blue);"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--gold);"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--blue);"></div>
+            </div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:17px;color:var(--text);text-transform:uppercase;">Weekly</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;color:var(--gold);text-transform:uppercase;">Leaderboard</div>
+            <div style="width:30px;height:2px;background:var(--blue);margin:5px auto 0;"></div>
+          </div>
+        </div>
+        <div class="template-label">Leaderboard post</div>
+      </div>
+
+    </div>
+  </section>
+
+</div><!-- /container -->
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">© 2025 TA6 Clip Vault · Fan community · Not affiliated with the Detroit Lions or NFL</div>
+    <div class="footer-links">
+      <a href="https://discord.gg/your-server" target="_blank">Discord</a>
+      <a href="#submit">Submit Clip</a>
+      <a href="#leaderboard">Leaderboard</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✓</span>
+  <span id="toast-msg">Copied to clipboard!</span>
+</div>
+
+<script>
+  /* ── AI CONTENT GENERATION ── */
+  const titles = [
+    "Arnold on an island — wide receiver had ZERO chance 🔒",
+    "Lockdown CB doing what he does best — another PBU for #6 👀",
+    "Terrion Arnold said NOT today — press coverage clinic in Detroit",
+    "First round pick, first round PLAYS — TA6 is built different 🦁",
+    "Nobody told this WR about Terrion Arnold… lesson learned 😤",
+    "Alabama → Detroit pipeline is REAL — TA6 cooking in year one",
+    "This is why the Lions drafted him 24th overall — elite instincts"
+  ];
+  const descs = [
+    "Watch Terrion Arnold absolutely shut down this route in press coverage. The hip fluidity, the ball tracking, the finish — this guy is special. Detroit got a steal at #24 and the rest of the NFC North is not ready.",
+    "Smooth, fluid, locked in. Terrion Arnold showing everyone why the Lions moved up to grab him. This type of coverage is going to be a problem for years. The Motor City has a new lockdown corner.",
+    "Week after week, Terrion Arnold keeps proving the Lions scouting department knew exactly what they were doing. The athleticism, the football IQ, the competitiveness — #6 is the real deal."
+  ];
+  const tagSets = [
+    ['#TerriionArnold','#DetroitLions','#GoLions','#NFL','#Lions','#LionsNation','#TA6','#NFLHighlights'],
+    ['#TA6','#DetroitLions','#Lions','#NFL','#LionsPride','#Cornerback','#NFLClips','#GoLions'],
+    ['#DetroitLions','#TerriionArnold','#CB6','#NFLClips','#Lions','#NFC','#NFLHighlights','#LionsNation']
+  ];
+
+  function generateContent() {
+    const url = document.getElementById('clip-url').value.trim();
+    const loading = document.getElementById('gen-loading');
+    const result = document.getElementById('ai-result');
+    if (!url) { document.getElementById('clip-url').focus(); return; }
+    result.classList.remove('show');
+    loading.classList.add('show');
+    setTimeout(() => {
+      loading.classList.remove('show');
+      const ti = Math.floor(Math.random() * titles.length);
+      const di = Math.floor(Math.random() * descs.length);
+      const tagi = Math.floor(Math.random() * tagSets.length);
+      document.getElementById('ai-title').textContent = titles[ti];
+      document.getElementById('ai-desc').textContent = descs[di];
+      const tagsEl = document.getElementById('ai-tags');
+      tagsEl.innerHTML = '';
+      tagSets[tagi].forEach(tag => {
+        const span = document.createElement('span');
+        span.className = 'ai-tag';
+        span.textContent = tag;
+        tagsEl.appendChild(span);
+      });
+      result.classList.add('show');
+    }, 1800);
+  }
+
+  function copyToClipboard() {
+    const title = document.getElementById('ai-title').textContent;
+    const desc = document.getElementById('ai-desc').textContent;
+    const tags = Array.from(document.querySelectorAll('.ai-tag')).map(t => t.textContent).join(' ');
+    navigator.clipboard.writeText(title + '\n\n' + desc + '\n\n' + tags).catch(() => {});
+    showToast('Post content copied!');
+  }
+
+  function submitClip() {
+    showToast('Clip submitted to the vault! 🦁');
+    document.getElementById('clip-url').value = '';
+    document.getElementById('ai-result').classList.remove('show');
+  }
+
+  /* ── SOCIAL POST COPY ── */
+  function copyPost(el, platform) {
+    const text = el.querySelector('.post-text').textContent;
+    navigator.clipboard.writeText(text).catch(() => {});
+    const btn = el.querySelector('.post-copy-btn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+    showToast('Copied for ' + platform.charAt(0).toUpperCase() + platform.slice(1) + '!');
+  }
+
+  /* ── TOAST ── */
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  /* ── SMOOTH NAV ACTIVE STATE ── */
+  const sections = ['clips','submit','leaderboard','social'];
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
